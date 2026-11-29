@@ -239,7 +239,7 @@ function vGame(){
  <div class="savebar"><button class="btn go wide" data-act="saveround" style="margin:0">${cur+1>=n?'Save last round → finish game':'Save round '+(cur+1)+' → start round '+(cur+2)}</button></div>`}
 function fmtDate(g){return fmt(g.date)}
 function gbar(){if(S.groups.length<2)return '';return `<div style="margin:0 0 6px">${S.groups.map(g=>`<span class="chip ${g.id===S.grp?'on':''}" data-act="grp" data-g="${g.id}">${esc(g.name)}</span>`).join('')}</div>`}
-function vSetup(){
+function vSetup0(){
  const sel=S.setup||(S.setup={sel:GP().map(p=>p.id),dealer:null,rules:S.rulesets[0].id});
  sel.sel=sel.sel.filter(id=>GP().some(p=>p.id===id));
  if(!sel.sel.includes(sel.dealer))sel.dealer=sel.sel[0]||null;
@@ -386,6 +386,7 @@ function lastGame(){return GG().filter(x=>x.done).sort((a,b)=>b.date-a.date)[0]}
 function remIds(){const L=lastGame();return L?L.players.filter(id=>GP().some(p=>p.id===id)):[]}
 function rematchCard(){if(REMHIDE)return '';const ids=remIds();if(ids.length<2)return '';
  return `<div class="card rem"><b>${LL('Play again','Jugar otra vez')}</b><div class="mu" style="margin:2px 0 8px">${ids.map(pn).map(esc).join(' · ')}<br>${LL('Same players and seating as the last game','Mismos jugadores y orden que la última partida')}</div><div class="mu">${LL('Who deals round 1?','¿Quién reparte la ronda 1?')}</div><div>${ids.map(id=>`<span class="chip ${REMD===id?'on':''}" data-act="remd" data-p="${id}">${esc(pn(id))}</span>`).join('')}</div><div class="row" style="margin-top:10px;gap:8px"><button class="btn go" style="flex:1" data-act="remstart" ${REMD?'':'disabled'}>${REMD?LL('Start game','Empezar partida'):LL('Pick who deals to start','Elige quién reparte')}</button><button class="btn" data-act="remseat">${LL('Change seating','Cambiar asientos')}</button></div></div>`}
+function vSetup(){const h=vSetup0(),c=rematchCard();if(!c)return h;const i=h.indexOf(c);return i<0?h:h.slice(0,i+c.length)}
 A.remd=e=>{REMD=e.dataset.p;render()};
 A.remseat=()=>{const L=lastGame();if(!L)return;const rsid=S.rulesets.some(r=>r.id===L.ruleset)?L.ruleset:S.rulesets[0].id;S.setup={sel:remIds(),dealer:null,rules:rsid};REMD=null;REMHIDE=true;render()};
 A.remstart=()=>{const L=lastGame(),ids=remIds();if(!L||!REMD||ids.length<2||!ids.includes(REMD))return;const rsid=S.rulesets.some(r=>r.id===L.ruleset)?L.ruleset:S.rulesets[0].id;
