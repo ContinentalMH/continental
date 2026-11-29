@@ -234,7 +234,7 @@ function vGame(){
  return `<div class="rhead"><div><div class="mu">Round ${cur+1} of ${n}</div><div class="big" style="margin:0">${esc(rule.need)}</div></div><div style="text-align:right"><div class="mu">${LL('Cards','Cartas')}</div><div class="big" style="margin:0">${esc(rule.cards)}</div></div></div>
  <div class="mu" style="margin:6px 4px 10px">${LL('Dealer','Reparte')} <b class="dl">${esc(pn(g.players[di]))}</b> · ${esc(pn(g.players[(di+1)%L]))} ${LL('plays first','empieza')}</div>
  <div class="card"><b>${LL('Who won?','¿Quién ganó?')}</b><div class="mu" style="margin:2px 0 4px">${LL('Tap who won. You can edit any number.','Toca quién ganó. Puedes editar cualquier número.')}</div>${inputs}</div>
- ${cur?`<details class="card" open><summary><b>${LL('Scoreboard','Marcador')}</b> <span class="mu">${LL('after round','tras la ronda')} ${cur}</span></summary><div class="sc"><table><tr><th></th>${head}<th>Total</th></tr>${rows}</table></div><div class="mu" style="margin-top:6px">${esc(T(rs(g.ruleset).name))} · ${LL('lowest score wins','gana la puntuación más baja')}</div></details>`:`<div class="mu" style="margin:0 4px 10px">${esc(T(rs(g.ruleset).name))} · ${LL('lowest score wins','gana la puntuación más baja')}</div>`}
+ ${cur?`<details class="card" open><summary><b>${LL('Scoreboard','Marcador')}</b> <span class="mu">${LL('after round','tras la ronda')} ${cur}</span></summary><div class="sc"><table><tr><th></th>${head}<th>Total</th></tr>${rows}</table></div><div class="mu" style="margin-top:6px">${esc(T(rs(g.ruleset).name))}</div></details>`:`<div class="mu" style="margin:0 4px 10px">${esc(T(rs(g.ruleset).name))}</div>`}
  <div class="row gbtns">${cur?`<button class="btn sm" data-act="undoround">Undo round ${cur}</button>`:'<span></span>'}<button class="btn sm danger" data-act="abandon">Abandon this game</button></div>
  <div class="savebar"><button class="btn go wide" data-act="saveround" style="margin:0">${cur+1>=n?'Save last round → finish game':'Save round '+(cur+1)+' → start round '+(cur+2)}</button></div>`}
 function fmtDate(g){return fmt(g.date)}
@@ -414,4 +414,3 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)draftSave()
 ['saveround','undoround','abandon'].forEach(k=>{const f=A[k];A[k]=function(){const g0=S.games.find(x=>x.id===S.active),n0=g0?g0.rounds.length:-1,a0=S.active;const r=f.apply(this,arguments);const g1=S.games.find(x=>x.id===S.active),n1=g1?g1.rounds.length:-1;if(S.active!==a0||n1!==n0)draftClear();return r}});
 SB.auto(APPID,()=>payload().data?payload():null);render();SY.run();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
-
